@@ -6,7 +6,6 @@ Here's the procedure that @danvk used for the 1.1.0 update:
 git checkout -b release-1.1.0  # create release branch
 # update releases.json
 # update package.json
-# update bower.json
 # update README version
 # update dygraph.js version
 # update docs/versions.html
