@@ -1,6 +1,7 @@
 ### Verify behavior and test for regressions
 Prior to publishing your new dygraphs version, you should test it locally. There are two repositories that will help you verify dygraphs' behavior and test for regressions:
-- [dygraphs-es6](https://github.com/danvk/dygraphs-es6) can be a help when running a manual smoke test.
+
+##### [dygraphs-es6](https://github.com/danvk/dygraphs-es6) can be a help when running a manual smoke test.
 
 ```bash
 git clone git@github.com:danvk/dygraphs-es6.git
@@ -13,10 +14,26 @@ open index.html
 
 When the page loads, you should see a graph rendered on the screen.
 
-- [dygraphs-dpxdt](https://github.com/danvk/dygraphs-dpxdt) can be a help when checking for regressions. This project runs a series of tests and captures screenshots for each test case.
+##### [dygraphs-dpxdt](https://github.com/danvk/dygraphs-dpxdt) can be a help when checking for regressions.
+
+This project runs a series of tests and captures screenshots for each test case. You can run the suite once on one dygraphs version, and then run it again on a second dygraphs version. Comparing the screenshots should reveal any minor regressions that you otherwise wouldn't have noticed.
+
+```
+git clone git@github.com:danvk/dygraphs-dpxdt.git
+cd dygraphs-dpxdt
+pip install dpxdt
+dpxdt update .
+git diff
+```
+
+If the screenshots are different, git will report a difference in the respective binary file. If you'd like to inspect the difference visually, you can use a tool like [git webdiff](https://github.com/danvk/webdiff).
+
+Note: For this to work, it's required that the `dygraphs` is a sibling of the `dygraphs-dpxdt`.
+Note: Default font family and size may differ between machines, so it's best practice to `git commit` the screenshots from version A before running the suite against version B.
+
 
 ### Bump version strings and add release notes
-Note: During this process, you may notice some untracked files (e.g. in `/src-es5`). Be sure not to include and commit these files when you run through the following process.
+Note: During this process, you may notice some untracked files (e.g. in `/src-es5`). Be sure not to include and commit these files when you run through the following:
 ```bash
 git checkout master
 git pull
