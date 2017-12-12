@@ -77,7 +77,7 @@ open index.html
 
 - Verify that [cdnjs](https://cdnjs.com/libraries/dygraph) has picked up the change. This might take up to ~15min.
 
-### Update dygraphs.com
+### 6. Update dygraphs.com
 To push your new version (e.g. `2.1.0`), you'll want to update the root path as well as the path specific to your version:
 
 ```bash
@@ -87,5 +87,5 @@ To push your new version (e.g. `2.1.0`), you'll want to update the root path as 
 
 Note: Both of these commands are password-protected.
 
-### Notify Dygraphs Users
+### 7. Notify Dygraphs Users
 - Make a release announcement in the [Google Group](https://groups.google.com/forum/#!forum/dygraphs-users)
