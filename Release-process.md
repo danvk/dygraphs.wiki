@@ -1,4 +1,4 @@
-### Verify behavior and test for regressions
+### 1. Verify behavior and test for regressions
 Prior to publishing your new dygraphs version, you should test it locally. There are two repositories that will help you verify dygraphs' behavior and test for regressions:
 
 ##### [dygraphs-es6](https://github.com/danvk/dygraphs-es6) can be a help when running a manual smoke test.
@@ -32,7 +32,7 @@ Note: For this to work, it's required that the `dygraphs` is a sibling of the `d
 Note: Default font family and size may differ between machines, so it's best practice to `git commit` the screenshots from version A before running the suite against version B.
 
 
-### Bump version strings and add release notes
+### 2. Bump version strings and add release notes
 Note: During this process, you may notice some untracked files (e.g. in `/src-es5`). Be sure not to include and commit these files when you run through the following:
 ```bash
 git checkout master
@@ -45,10 +45,10 @@ git commit -a -m 'Bump versions and add release notes'
 git push
 ```
 
-### Draft a GitHub Release
+### 3. Draft a GitHub Release
 Navigate to the [releases page](https://github.com/danvk/dygraphs/releases) of the dygraphs repository and draft a new release. Take the version string that you've committed in the files above, and use the formatted version (with a `v` in front, e.g. `v2.1.0`) for both the `Tag version` and the `Release title`. Use the description section to write a summary of the changes in this release, including `New features`, `Bug fixes`, `Internal refactors/fixes`, etc. Feel free to use the description markdown from a previous release as a guide. When finished, press `Publish release`. Keep in mind that you can make changes to this release later if there are mistakes to correct.
 
-### Publish NPM Package
+### 4. Publish NPM Package
 Note: When pushing code to GitHub, we intentionally exclude files that are generated during an `npm run build`, as it can be a pain to keep these files in sync without merge conflicts. However, we _do_ want these files to be present while we publish a new build to NPM. If they are missing at the time of a publish, NPM will receive an incomplete package, and you will have to bump the version string again to publish again.
 
 ```bash
@@ -63,7 +63,7 @@ ls
 npm publish
 ```
 
-### Verification
+### 5. Verification
 - Verify that the [NPM listing](https://www.npmjs.org/package/dygraphs) has the newest release.
 
 - Use the [dygraphs-es6](https://github.com/danvk/dygraphs-es6) project mentioned above to validate your new build. Install your new dygraphs version (e.g. `2.1.0`) and open `index.html`:
