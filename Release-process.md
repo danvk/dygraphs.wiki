@@ -1,40 +1,66 @@
-In theory the release.sh script is supposed to do everything. In practice there are a few things you need to do manually.
-
-Here's the procedure that @danvk used for the 1.1.0 update:
+### Verify behavior and test for regressions
+Prior to publishing your new dygraphs version, you should test it locally. There are two repositories that will help you verify dygraphs' behavior and test for regressions:
+- [dygraphs-es6](https://github.com/danvk/dygraphs-es6) can be a help when running a manual smoke test.
 
 ```bash
-git checkout -b release-1.1.0  # create release branch
-# update releases.json
-# update package.json
-# update README version
-# update dygraph.js version
-# update docs/versions.html
-git commit -a -m 'Bump versions and add release notes'
+git clone git@github.com:danvk/dygraphs-es6.git
+cd dygraphs-es6
+npm install
+npm install path/to/dygraphs/directory
+./node_modules/.bin/webpack
+open index.html
+```
+
+When the page loads, you should see a graph rendered on the screen.
+
+- [dygraphs-dpxdt](https://github.com/danvk/dygraphs-dpxdt) can be a help when checking for regressions. This project runs a series of tests and captures screenshots for each test case.
+
+### Bump version strings and add release notes
+Note: During this process, you may notice some untracked files (e.g. in `/src-es5`). Be sure not to include and commit these files when you run through the following process.
+```bash
 git checkout master
-git merge release-1.1.0  # merge release notes back onto master
+git pull
+# add a new section in releases.json
+# update version in package.json
+# update version in dygraph.js
+# add a new section in docs/versions.html, including major changelog entries
+git commit -a -m 'Bump versions and add release notes'
+git push
+```
 
-# Now create distribution files on release branch; these don't go back into master.
-git checkout release-1.1.0
-./generate-combined.sh cat-dev > dygraph-combined-dev.js
-./generate-combined.sh
-git add .
-git commit -a -m 'Generate combined files for distribution'
+### Draft a GitHub Release
+Navigate to the [releases page](https://github.com/danvk/dygraphs/releases) of the dygraphs repository and draft a new release. Take the version string that you've committed in the files above, and use the formatted version (with a `v` in front, e.g. `v2.1.0`) for both the `Tag version` and the `Release title`. Use the description section to write a summary of the changes in this release, including `New features`, `Bug fixes`, `Internal refactors/fixes`, etc. Feel free to use the description markdown from a previous release as a guide. When finished, press `Publish release`. Keep in mind that you can make changes to this release later if there are mistakes to correct.
 
-# Do the release. This will update dygraphs.com and push the release tag to GitHub.
-./release.sh 1.1.0
+### Publish NPM Package
+Note: When pushing code to GitHub, we intentionally exclude files that are generated during an `npm run build`, as it can be a pain to keep these files in sync without merge conflicts. However, we _do_ want these files to be present while we publish a new build to NPM. If they are missing at the time of a publish, NPM will receive an incomplete package, and you will have to bump the version string again to publish again.
 
-# Merge the new release onto the releases branch and update NPM.
-# bower updates automatically using the github tag.
-git checkout releases
-git merge release-1.1.0
+```bash
+git checkout master
+git pull
+npm install
+npm run build
+
+# Verify the presence of the `dist/` and `src-es5/` directories.
+ls
+
 npm publish
 ```
 
-At the end of the process, verify that:
+### Verification
+- Verify that the [NPM listing](https://www.npmjs.org/package/dygraphs) has the newest release.
 
-* dygraphs.com has the newest release on the [download page](http://dygraphs.com/download.html).
-* The [NPM listing](https://www.npmjs.org/package/dygraphs) has the newest release.<br>
-  Running `npm install` should put `dygraph-combined.js` in `node_modules/dygraphs/dygraph-combined.js`.
-* Bower has picked up the new release (look at "Last updated" on [this page](http://bower.io/search/?q=dygraphs)).<br>
-  Running `bower install dygraphs` should put `dygraph-combined.js` in `bower_components/dygraphs/dygraph-combined.js`.
-* [cdnjs](https://cdnjs.com/libraries/dygraph) has picked up the change. It should check for new github tags every ~15 minutes.
+- Use the [dygraphs-es6](https://github.com/danvk/dygraphs-es6) project mentioned above to validate your new build. Install your new dygraphs version (e.g. `2.1.0`) and open `index.html`:
+
+```bash
+cd dygraphs-es6
+npm install dygraphs@2.1.0
+./node_modules/.bin/webpack
+open index.html
+```
+
+- Verify that [cdnjs](https://cdnjs.com/libraries/dygraph) has picked up the change. This might take up to ~15min.
+
+### Update dygraphs.com
+
+### Notify Dygraphs Users
+- Make a release announcement in the [Google Group](https://groups.google.com/forum/#!forum/dygraphs-users)
